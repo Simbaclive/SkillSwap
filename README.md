@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Skill-Swap — Student Peer Mentorship Platform
 
-## Getting Started
+Skill-Swap is a full-stack Next.js App Router web application built for **WDD 430: Web Full-Stack Development**. It connects university students so they can offer skills they know, request help on subjects they are learning, and propose peer-to-peer skill swaps.
 
-First, run the development server:
+## Team Members
+- **Clive Simbarashe Musika**
+- **Henrique Missieri Gregorio**
+- **Malcom Othieno**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Tech Stack & Architecture
+- **Framework:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4
+- **Authentication:** Auth.js v5 (`next-auth@beta`) with Credentials provider and JWT sessions
+- **Database:** PostgreSQL via `@neondatabase/serverless` (with automatic seeded local JSON fallback when `DATABASE_URL` is omitted)
+- **Data Flow:** Client Components (`TopicsClient`, `SwapProposalForm`, `DashboardClient`) -> Next.js Route Handlers (`/api/listings`, `/api/swaps`, `/api/members`) -> Database Layer (`lib/db.ts`)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local Setup & Run Instructions
+1. Clone the repository and install dependencies:
+   ```bash
+   git clone https://github.com/Simbaclive/SkillSwap.git
+   cd SkillSwap
+   npm install
+   ```
+2. Create a `.env.local` file in the project root:
+   ```env
+   AUTH_SECRET=skillswap-wdd430-super-secret-key-2026
+   AUTH_TRUST_HOST=true
+   # Optional for PostgreSQL persistence:
+   # DATABASE_URL=postgresql://user:password@host/dbname?sslmode=require
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+4. Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Demo Credentials
+- **Email:** `clive@skillswap.edu` (or `henrique@skillswap.edu`, `malcom@skillswap.edu`)
+- **Password:** `Student123!`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## API Endpoints
+- `POST /api/auth/register` — Register a new student account
+- `GET /api/listings` & `POST /api/listings` — Browse/search active offers & requests; create new listing (authenticated)
+- `GET / PATCH / DELETE /api/listings/[id]` — Read, update/toggle active status, or delete owned listing
+- `GET /api/swaps` & `POST /api/swaps` — List member swaps; propose a swap between two active offers
+- `POST /api/swaps/[swapId]/accept` & `POST /api/swaps/[swapId]/decline` — Accept or decline incoming swap proposals
+- `GET /api/members/[memberId]` & `PATCH /api/members/me` — View public student profile; update signed-in profile
 
-## Learn More
+## Deployment (Vercel)
+1. Import `Simbaclive/SkillSwap` into Vercel.
+2. Add environment variables `AUTH_SECRET`, `AUTH_TRUST_HOST=true`, and `DATABASE_URL` (Neon/Vercel Postgres).
+3. Deploy from `main`.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Known Issues & Future Opportunities
+- Adding real-time in-app messaging and calendar scheduling slots for accepted swaps.
+- Adding post-session peer ratings and course code tags (e.g., WDD 430, CSE 341).
