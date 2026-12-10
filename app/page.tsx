@@ -16,7 +16,7 @@ export default function HomePage() {
           </span>
         </h1>
 
-        <p className="text-base sm:text-lg text-neutral-600 leading-relaxed max-w-2xl mx-auto">
+        <p className="text-base sm:text-lg text-neutral-700 leading-relaxed max-w-2xl mx-auto">
           Welcome to our student mentorship hub. Here, incoming freshmen connect
           with experienced senior students for practical guidance, study
           support, and real academic confidence.
@@ -49,7 +49,7 @@ export default function HomePage() {
           <h2 className="text-lg font-bold text-neutral-900">
             Understand Our Mission
           </h2>
-          <p className="text-sm text-neutral-600 leading-relaxed">
+          <p className="text-sm text-neutral-700 leading-relaxed">
             Visit the <strong>About</strong> page to see how this classroom
             idea started and how the two-way mentorship helps both freshmen and
             seniors.
@@ -63,7 +63,7 @@ export default function HomePage() {
           <h2 className="text-lg font-bold text-neutral-900">
             Browse Key Topics
           </h2>
-          <p className="text-sm text-neutral-600 leading-relaxed">
+          <p className="text-sm text-neutral-700 leading-relaxed">
             Check the <strong>Topics</strong> section to find the subjects,
             study guides, and starter resources available for your first
             semester.
@@ -77,7 +77,7 @@ export default function HomePage() {
           <h2 className="text-lg font-bold text-neutral-900">
             Connect &amp; Practice
           </h2>
-          <p className="text-sm text-neutral-600 leading-relaxed">
+          <p className="text-sm text-neutral-700 leading-relaxed">
             Use peer support to clear doubts early, build strong study habits,
             and gain confidence to later mentor new students yourself.
           </p>

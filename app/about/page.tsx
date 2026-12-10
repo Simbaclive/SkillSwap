@@ -16,7 +16,7 @@ export default function AboutPage() {
         <h2 className="text-xl sm:text-2xl font-bold text-neutral-900 mb-3">
           Our Purpose
         </h2>
-        <p className="text-neutral-600 leading-relaxed">
+        <p className="text-neutral-700 leading-relaxed">
           We connect experienced senior students with incoming freshmen to foster a collaborative, welcoming, and supportive learning environment. Our core mission is to bridge the gap between starting a new academic journey and mastering the coursework by ensuring every newcomer has accessible peer mentorship. Through one-on-one study sessions, practical academic guidance, and shared resources, we aim to remove early roadblocks and give freshmen the confidence they need to thrive from day one.
         </p>
       </div>
@@ -27,7 +27,7 @@ export default function AboutPage() {
           <span className="w-2.5 h-2.5 rounded-full bg-[#FFC72C]" />
           The Beginning
         </h2>
-        <p className="text-neutral-600 leading-relaxed">
+        <p className="text-neutral-700 leading-relaxed">
           The initiative started from a simple classroom observation after we noticed that many new students struggled to get timely guidance and personalized support from teachers alone, who often have limited time outside of lectures. We realized it would be much more effective—and less intimidating—if experienced senior students stepped in to help freshmen get started and navigate their first semester. What began as an informal study group quickly grew into a structured peer-mentoring network built on a two-way street: freshmen receive practical advice and encouragement as they adapt to a new environment, while senior students reinforce their own foundational knowledge, build patience, and develop real leadership skills by teaching others.
         </p>
       </div>
